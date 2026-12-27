@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidor apagado</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#161722;color:#e9eaf2;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+.c{max-width:380px}h1{font-size:22px;margin:0 0 8px}p{color:#8d90a8;margin:8px 0}
+code{display:block;background:#10111a;border:1px solid #2d2f42;border-radius:10px;padding:12px;margin:14px 0;text-align:left;font:13.5px ui-monospace,monospace;color:#e9eaf2;word-break:break-all}
+button{margin-top:6px;padding:12px 26px;border:0;border-radius:12px;background:linear-gradient(135deg,#1e90ff,#a78bfa 60%,#ef4f5f);color:#fff;font:600 16px system-ui}
+small{display:block;margin-top:14px;color:#8d90a8}
+</style></head><body><div class="c">
+<h1>El servidor está apagado</h1>
+<p>Abre Termux y ejecuta:</p>
+<code>cd ~/gemini-chat &amp;&amp; node server.js</code>
+<button onclick="location.replace('http://localhost:3000/')">Reintentar</button>
+<small id="s">Reintentando solo cada 3 segundos…</small>
+</div>
+<script>
+setInterval(function(){
+  fetch("http://localhost:3000/manifest.json",{mode:"no-cors"})
+    .then(function(){location.replace("http://localhost:3000/")})
+    .catch(function(){});
+},3000);
+</script></body></html>
